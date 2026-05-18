@@ -5,7 +5,8 @@ libs = ["lib"]
 
 optimizer = true          # 启用优化器
 optimizer_runs = 200      # 优化器运行次数
-bytecode_size_limit = 24576  # 字节码大小限制
+#bytecode_size_limit = 24576  # 字节码大小限制  新版已移除
+#contract_size_limit = 24576
 #以太坊虚拟机（EVM）有一个硬性规定：单个合约的部署字节码大小不能超过 24,576 字节（约 24 KB）
 
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

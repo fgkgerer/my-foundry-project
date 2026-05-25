@@ -2,11 +2,13 @@
 pragma solidity ^0.8.13;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {console2} from "forge-std/console2.sol";
 
 
 
-contract BeggingContract is Ownable{
+
+contract BeggingContract is Ownable, ReentrancyGuard {
     //一个 mapping 来记录每个捐赠者的捐赠金额。
     mapping(address => uint256) public donations;
 
@@ -48,9 +50,9 @@ contract BeggingContract is Ownable{
         emit Donation(msg.sender, msg.value);
 
         //更新前三名，先判断length是否小于3，如果是，直接添加；如果不是，比较当前捐赠金额与前三名的金额，更新前三名
-        if (topDonors.length < 3) {
-            topDonors[topDonors.length] = Donor(msg.sender, donations[msg.sender]);
-        } else {
+        // if (topDonors.length < 3) {
+        //     topDonors[topDonors.length] = Donor(msg.sender, donations[msg.sender]);
+        // } else {
             for (uint256 i = 0; i < topDonors.length; i++) {
                 if (donations[msg.sender] > topDonors[i].amount) {
                     //将当前捐赠者插入到正确的位置
@@ -61,11 +63,11 @@ contract BeggingContract is Ownable{
                     break;
                 }
             }
-        }
+        // }
     }
 
     //一个 withdraw 函数，允许合约所有者提取所有资金。
-    function withdraw() public payable onlyOwner{
+    function withdraw() public nonReentrant onlyOwner{
          // 1. 先记录金额
         uint256 amountToWithdraw = address(this).balance;
         console2.log("Withdrawing funds to owner:", owner(), "Amount:", amountToWithdraw);

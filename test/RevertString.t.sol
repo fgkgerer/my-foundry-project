@@ -11,7 +11,7 @@ contract RevertStringTest is Test {
         revertString = new RevertString();
     }
 
-    function test_ReverseString() public {
+    function test_ReverseString() public view{
         string memory input = "abcde";
         string memory expected = "edcba";
         assertEq(revertString.reverseString(input), expected);

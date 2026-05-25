@@ -41,7 +41,7 @@ contract BeggingContractTest is Test {
          console2.log("Initial Balance:", initialBalance);
 
        //第二次以当前的捐赠者身份捐款,外部调用
-             vm.prank(address(this));
+        vm.prank(address(this));
         uint256 donationAmount = 10 ether;
         beggingContract.donate{value: donationAmount}();
     

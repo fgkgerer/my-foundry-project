@@ -22,7 +22,7 @@ contract RevertIntToLmTest is Test {
         revertIntToLm = new RevertIntToLm();
     }
 
-    function test_IntToRoman() public {
+    function test_IntToRoman() public view{
         uint256 input = 1008958;
         // string memory expected = "LVIII";
         string memory result = revertIntToLm.intToRoman(input);

@@ -40,6 +40,7 @@ contract BeggingContract is Ownable{
 
     //一个 donate 函数，允许用户向合约发送以太币，并记录捐赠信息。
     function donate() public payable {
+        console2.log("Received donation:", block.timestamp, "DEADLINE:", DEADLINE);
         require(block.timestamp <= DEADLINE, "Fundraising ended");
         require(msg.value > 0, "Donation must be greater than 0");
         donations[msg.sender] += msg.value;

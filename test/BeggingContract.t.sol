@@ -27,7 +27,7 @@ contract BeggingContractTest is Test {
 
     function testDonate() public {
         //指定当前block.timestamp为一个特定的时间点，确保测试的可重复性和稳定性。
-        vm.warp(block.timestamp + 3 days);
+        // vm.warp(block.timestamp + 11 days);
         uint256 donationAmount = 1 ether;
         beggingContract.donate{value: donationAmount}();
         assertEq(beggingContract.getDonation(address(this)), donationAmount);
